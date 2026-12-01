@@ -8,7 +8,7 @@ import { NavContextMenuPatchCallback } from "@api/ContextMenu";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { classNameFactory } from "@utils/css";
 import type { RenderModalProps, User } from "@vencord/discord-types";
-import { ConfirmModal, ContextMenuApi, FluxDispatcher, Forms, Menu, Modal, openModal, RelationshipStore, TextInput, useState } from "@webpack/common";
+import { ConfirmModal, ContextMenuApi, FluxDispatcher, Menu, Modal, openModal, RelationshipStore, TextInput, useState } from "@webpack/common";
 
 import { t } from "./i18n";
 import {
@@ -49,7 +49,7 @@ function FolderNameModal({ modalProps, folderId, onCreated }: {
             }]}
         >
             <form className={cl("modal-form")} onSubmit={e => { e.preventDefault(); submit(); }}>
-                <Forms.FormTitle>{t("folderName")}</Forms.FormTitle>
+                <div style={{ fontWeight: 600, color: "var(--text-normal)" }}>{t("folderName")}</div>
                 <TextInput
                     value={name}
                     placeholder={t("placeholder")}
@@ -57,7 +57,7 @@ function FolderNameModal({ modalProps, folderId, onCreated }: {
                     autoFocus
                     onChange={(v: string) => { setName(v); setError(null); }}
                 />
-                {error && <Forms.FormText className={cl("modal-error")}>{error}</Forms.FormText>}
+                {error && <div role="alert" className={cl("modal-error")}>{error}</div>}
             </form>
         </Modal>
     );
